@@ -125,8 +125,12 @@ section.ink .kicker{color:var(--gold)}
 .sec-head.left{margin-left:0;text-align:left}
 
 /* ---------- the measure ---------- */
-.measure{display:flex;gap:6px;align-items:flex-end}
-.measure i{display:block;height:9px}
+.measure{display:flex;gap:6px;align-items:flex-end;max-width:100%}
+/* The bars are fixed widths encoding the lightness ladder, giving the strip an
+   intrinsic 328px that overflowed narrow columns. flex-shrink spreads the
+   deficit in proportion to each basis, so every bar scales by the same factor
+   and the ladder's ratios survive. */
+.measure i{display:block;height:9px;flex:0 1 auto;min-width:0}
 .measure i:nth-child(1){width:44px;background:var(--rosewood)}
 .measure i:nth-child(2){width:52px;background:var(--terracotta)}
 .measure i:nth-child(3){width:60px;background:var(--cocoa)}
@@ -134,7 +138,7 @@ section.ink .kicker{color:var(--gold)}
 .measure i:nth-child(5){width:84px;background:var(--burgundy)}
 .measure.c{justify-content:center}
 .measure.plate{background:var(--paper-100);padding:14px 18px;
-  display:inline-flex;gap:6px}
+  display:inline-flex;gap:6px;max-width:100%}
 
 /* ---------- shade rail ---------- */
 .rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--s4)}
@@ -390,7 +394,7 @@ footer.site .legal{margin-top:var(--s6);padding-top:var(--s4);
   border-top:1px solid rgba(185,157,112,.3);display:flex;
   justify-content:space-between;gap:var(--s4);flex-wrap:wrap;
   font-size:12.5px;color:var(--gold)}
-.pay{display:flex;gap:10px;align-items:center}
+.pay{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .pay span{border:1px solid rgba(185,157,112,.5);padding:4px 9px;font-size:10px;
   letter-spacing:.1em;color:var(--gold)}
 .disclaim{background:var(--paper-200);color:var(--ink-60);font-size:12.5px;
@@ -436,7 +440,7 @@ footer.site .legal{margin-top:var(--s6);padding-top:var(--s4);
   .pdp{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
   .info{position:static}
   .gallery{grid-template-columns:minmax(0,1fr)}
-  .thumbs{flex-direction:row;overflow:auto;order:2}
+  .thumbs{flex-direction:row;overflow:auto;order:2;min-width:0}
   .thumbs button{width:66px;flex:0 0 auto}
   .jr,.rail{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rail a:last-child{grid-column:span 2;max-width:50%;margin:0 auto}
